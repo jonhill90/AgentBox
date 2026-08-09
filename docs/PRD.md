@@ -2,7 +2,7 @@
 
 > **Status:** Phase 1 — local browser-tool MCP server, Docker-only, dev
 > machine only. Nothing in this phase touches a cloud host, a tailnet,
-> or DebateWho.
+> or an unrelated hosted product.
 
 ## Vision
 
@@ -19,12 +19,11 @@ Two consumers, in order — **only the first is in scope for this PRD**:
 1. **Phase 1 (this document): local dev, any MCP client.** Prove the
    server actually works, running entirely on the operator's machine,
    before it is exposed anywhere.
-2. **Phase 2 (future, separate PRD amendment): DebateWho's Claude Code
-   Web sessions.** Once Phase 1 is proven, adopt this as the
-   implementation for DebateWho's DW-71 — hosted on DebateWho's own
-   VPS/tailnet so it can browser-verify `dev.debatewho.com` per that
-   project's CLAUDE.md "browser-verify before any fixed claim" rule.
-   Do not design for this yet; it is out of scope until Phase 1 works.
+2. **Phase 2 (future, separate PRD amendment): hosted-session
+   integration.** Once Phase 1 is proven, an unrelated hosted product may
+   adopt this implementation on its own infrastructure under a separately
+   reviewed security model. Do not design for this yet; it is out of scope
+   until Phase 1 works.
 
 ## Phase 1 Requirements
 
@@ -100,7 +99,7 @@ see what it's doing and decide what to build next by looking at it.
 
 **User story:** As the operator, I want AgentBox to be able to gain new,
 narrow capabilities over time (e.g. reading a specific log source, or
-reaching one specific internal host once this is on DebateWho's VPS)
+reaching one specific internal host in a future hosted-session deployment)
 without ever re-opening its security model to do it — each addition
 should be a small, reviewable, reversible change, not a rebuild.
 
@@ -132,7 +131,7 @@ Nothing here builds that.
   shell the way they can contain a structured HTTP tool). Empty today
   (this box currently only needs to reach whatever URL an agent
   navigates it to over the open internet); a future host (e.g.
-  `dev.debatewho.com`, once Phase 2 exists) is again a one-line,
+  a future approved hosted endpoint, once Phase 2 exists) is again a one-line,
   reviewed addition, not a redesign.
 - No shell tool, no PTY, no `execute_command` is added by this
   requirement. This is purely the extension mechanism, wired in but
@@ -196,7 +195,7 @@ into internal/private networks by doing so.
   the resolved IP against the blocklist, not just string-matching the
   URL.
 - This tool's future host exceptions (e.g. eventually allowing
-  `dev.debatewho.com` specifically once Phase 2 exists) go through
+  a future approved hosted endpoint specifically once Phase 2 exists) go through
   `NETWORK_ALLOWLIST` from 1.5 — the blocklist is the permanent
   default-deny baseline; the allowlist is where specific, reviewed
   exceptions get added later, never by loosening the blocklist itself.
@@ -206,7 +205,7 @@ into internal/private networks by doing so.
 **User story:** As the operator, I want to build full capability now
 and be confident it is genuinely off — not just unlinked from the UI —
 in any profile other than local dev, before this ever gets near
-DebateWho's infrastructure.
+unrelated hosted infrastructure.
 
 **Requirements:**
 
@@ -226,15 +225,15 @@ DebateWho's infrastructure.
   is genuinely absent (a 404 or a `list_tools()` surface that doesn't
   include it) — not just "the UI doesn't show a button for it."
 - Before Phase 2 planning starts in earnest, actually flip every one of
-  these flags off once, prove the server still starts and the browser
-  tool/UI still work, and only then treat "off for DebateWho" as a
+these flags off once, prove the server still starts and the browser
+tool/UI still work, and only then treat "off for hosted deployment" as a
   verified fact rather than an assumption.
 
 ### 1.10 Local auth layer
 
 **User story:** As the operator, I want to figure out authentication
 against AgentBox itself, locally, before any OAuth/cloud discussion —
-so that by the time DebateWho integration is on the table, auth is a
+so that by the time future hosted-session integration is on the table, auth is a
 solved, tested problem being reused, not a new one being designed under
 pressure.
 
@@ -329,7 +328,7 @@ the box; it is one more capability behind one more flag.
   a different, simpler mechanism, not a precursor implementation of it).
 - Any cloud or VPS deployment.
 - Any Tailscale networking or configuration.
-- Any DebateWho-specific configuration or code.
+- Any unrelated hosted-product-specific configuration or code.
 - AKM/knowledge tools — permanently out of scope, not deferred.
 - The terminal itself is scoped separately (its own PRD/SPEC entry, a
   dedicated follow-up build) rather than bundled into 1.7/1.8, since
@@ -342,8 +341,8 @@ Recorded here only so Phase 1 work doesn't foreclose it by accident:
 - An OAuth wrapper in front (e.g. a Cloudflare Worker using the
   `workers-oauth-provider` template), so the server is addable as a
   claude.ai custom connector.
-- Deployment to DebateWho's VPS (same tailnet as `dev.debatewho.com`),
-  fronted by Traefik.
+- Deployment to future hosted-session infrastructure, fronted by an
+  appropriate edge proxy.
 - A security review of what the box can reach once it's
-  tailnet-attached, given it would sit next to DebateWho production.
-- Formal adoption as the implementation for DebateWho's DW-71.
+  tailnet-attached, given it would sit next to unrelated hosted production.
+- Formal adoption as a future hosted-session integration.
