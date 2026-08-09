@@ -82,7 +82,7 @@ recorded in `docs/architecture/security.md`; several were bought with real bugs.
   prompt. When asserting on terminal output, pick a string that cannot
   appear unless the command actually executed.
 - `hill90-app/` and `Hill90/` outside this repo are READ-ONLY reference.
-  Never write to them. Never touch `DebateWho`.
+  Never write to them or any unrelated repository.
 
 ## Fast facts
 

@@ -227,7 +227,7 @@ box, and anyone reasoning about egress should know that.
 
 ## Phase 2 is not built
 
-No OAuth, no cloud deploy, no Tailscale, no DebateWho config, no
+No OAuth, no cloud deploy, no Tailscale, no unrelated hosted-product config, no
 `execute_command`. `docs/SPEC.md` §14 tracks these. Note two findings that will
 matter when it starts:
 

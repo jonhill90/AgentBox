@@ -194,7 +194,7 @@ the Tailscale CGNAT range `100.64.0.0/10`), reject if blocked,
 otherwise perform the request. Also gated by the §10 toggle.
 
 `NETWORK_ALLOWLIST` (§7) is where a future specific exception (e.g.
-`dev.debatewho.com`, once Phase 2 exists and this tool needs to reach
+an approved hosted endpoint, once Phase 2 exists and this tool needs to reach
 it) gets added — as an explicit carve-out checked *before* the
 blocklist rejects it, not by removing anything from the blocklist
 itself. No such exception exists yet; don't add one speculatively.
@@ -225,7 +225,7 @@ Governs §8 and §9 now, and the terminal in a later pass.
 - Do not flip the default off as part of this work — §10's job is
   building the toggle and proving it works both ways with tests, not
   changing today's local-dev behavior. Actually running with it off to
-  "prove DebateWho-off is real" (PRD 1.9's last requirement) happens
+"prove hosted-deployment-off is real" (PRD 1.9's last requirement) happens
   later, deliberately, right before Phase 2 planning — not bundled into
   this commit.
 
@@ -322,12 +322,12 @@ and `ws_terminal_handler`).
    credential this fronts, per the connector-auth research: it's already
    the shape Anthropic's `static_headers` beta expects, so this may be
    smaller than it looks.
-2. Deployment target: DebateWho's VPS/Traefik, new subdomain,
-   `policy.hujson`/DNS entries — none of this exists yet and shouldn't
+2. Deployment target: future hosted-session infrastructure, edge routing,
+   network policy, and DNS entries — none of this exists yet and shouldn't
    be scaffolded speculatively in Phase 1.
 3. Security scoping once tailnet-reachable: the real, enforced version
    of §7's `NETWORK_ALLOWLIST`. Default assumption is that this box
-   reaches nothing besides `dev.debatewho.com`. Note this MUST be
+   reaches nothing besides its explicitly approved hosted endpoint. Note this MUST be
    enforced at the network layer: `navigate`/`evaluate` give Chromium
    unfiltered egress that no tool-layer check can constrain (recorded
    in `docs/architecture/security.md`).
